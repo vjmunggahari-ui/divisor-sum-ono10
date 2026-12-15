@@ -1,16 +1,15 @@
 """Exact divisor sums for up to 128 integers below 2^62.
 
-Trial division strips small factors, deterministic Miller-Rabin
-(7 bases, valid below 2^64) tests primality, and Brent's Pollard
-rho splits the remaining composites.
+Trial division, deterministic Miller-Rabin (7 bases, valid below
+2^64), and Brent's Pollard rho factor each number.
 """
 from math import gcd, isqrt
 from os import environ, listdir, makedirs, path
 
-SMALL = []  # primes below 1000
-for _i in range(2, 1000):
-    if all(_i % _p for _p in SMALL if _p * _p <= _i):
-        SMALL.append(_i)
+_s = set(range(2, 1000))
+for _i in range(2, 32):
+    _s.difference_update(range(_i * _i, 1000, _i))
+SMALL = sorted(_s)  # primes below 1000
 
 
 def is_prime(n):
